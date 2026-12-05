@@ -1,6 +1,7 @@
 {
     "short_name": "Buckets",
     "name": "Buckets",
+    "description": "Pick a stat to compare two NBA or WNBA player cards and try to outscore the CPU over four quarters.",
     "icons": [{
         "src": "icons/favicon.svg",
         "type": "image/svg+xml",
