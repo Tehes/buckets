@@ -4,13 +4,15 @@ Imports
 import nbaStats from "../data-nba.json" with { type: "json" };
 import wnbaStats from "../data-wnba.json" with { type: "json" };
 import Chart from "https://esm.sh/chart.js/auto";
+import { getMatchupColors } from "./game-colors.js";
 import { initServiceWorker } from "./service-worker-registration.js";
+import { setTeamLogo } from "./team-logos.js";
 
 /* --------------------------------------------------------------------------------------------------
 Variables
 ---------------------------------------------------------------------------------------------------*/
 const USE_SERVICE_WORKER = true;
-const SERVICE_WORKER_VERSION = "2026-12-05-v4";
+const SERVICE_WORKER_VERSION = "2026-12-05-v5";
 const AUTO_RELOAD_ON_SW_UPDATE = true;
 
 const decks = {
@@ -132,11 +134,7 @@ function getPhrase(category) {
 /* --------------------------------------------------------------------------------------------------
 functions
 ---------------------------------------------------------------------------------------------------*/
-function setTheme(side, teamVar) {
-	const teamColor = getComputedStyle(document.documentElement)
-		.getPropertyValue(`--${teamVar}`)
-		.trim();
-
+function setTheme(side, teamColor) {
 	document.documentElement.style.setProperty(`--bg-${side}`, teamColor);
 
 	const meta = document.querySelector('meta[name="theme-color"]');
@@ -148,7 +146,7 @@ function setTheme(side, teamVar) {
 	}
 }
 
-function setCard(side, data) {
+function setCard(side, data, teamColor) {
 	const card = document.querySelector(`.${side}`);
 	card.team = card.querySelector("h2");
 	card.logo = card.querySelector(".team-logo");
@@ -156,10 +154,10 @@ function setCard(side, data) {
 	card.playerName = card.querySelector("h1");
 
 	// set Theme Color
-	setTheme(side, `${league}-${data.team}`);
+	setTheme(side, teamColor);
 
 	// set team logo
-	card.logo.src = `img/${league}/${data.team}.svg`;
+	setTeamLogo(card.logo, data.team, league);
 	card.logo.alt = data.team;
 	// set player name
 	card.playerName.textContent = data.player;
@@ -443,8 +441,9 @@ function playCards() {
 	if (bestCpuIdx > playerIdx) bestCpuIdx--;
 	const cpuCard = deck.splice(bestCpuIdx, 1)[0];
 
-	setCard("right", playerCard); // Home / Player
-	setCard("left", cpuCard); // Guest / CPU
+	const matchupColors = getMatchupColors(cpuCard.team, playerCard.team, league);
+	setCard("right", playerCard, matchupColors.home); // Home / Player
+	setCard("left", cpuCard, matchupColors.away); // Guest / CPU
 
 	/* Debug */
 	console.table({
