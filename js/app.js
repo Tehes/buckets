@@ -12,7 +12,7 @@ import { setTeamLogo } from "./team-logos.js";
 Variables
 ---------------------------------------------------------------------------------------------------*/
 const USE_SERVICE_WORKER = true;
-const SERVICE_WORKER_VERSION = "2026-12-05-v7";
+const SERVICE_WORKER_VERSION = "2026-12-05-v8";
 const AUTO_RELOAD_ON_SW_UPDATE = true;
 
 const decks = {
