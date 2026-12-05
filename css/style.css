@@ -12,6 +12,7 @@
     --highlight: hsla(0, 0%, 100%, 0.3);
     --bg-left: hsl(0, 0%, 85%);
     --bg-right: hsl(0, 0%, 70%);
+    --footer-height: 40px;
 
     /* NBA */
     --nba-ATL: #e03a3e;
@@ -76,20 +77,21 @@ html {
 }
 
 body {
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: 0;
+    position: relative;
 }
 
 @supports (height: 100dvh) {
     body {
-        height: 100dvh;
+        min-height: 100dvh;
     }
 }
 
 @supports not (height: 100dvh) {
     body {
-        height: -webkit-fill-available;
+        min-height: -webkit-fill-available;
     }
 }
 
@@ -138,8 +140,8 @@ main {
     justify-content: center;
     align-items: center;
     gap: 3dvh;
-    margin: 3dvh 0 16dvh 0;
-    height: 100%;
+    margin: 3dvh 0 max(16dvh, 6rem) 0;
+    flex: 1;
 }
 
 section {
@@ -262,7 +264,8 @@ FOOTER
 -------------------------------------------------------------------
 */
 
-footer {
+.score-panel {
+    --score-panel-bottom: max(3dvh, 52px);
     background-color: var(--bg-color-dark);
     border-radius: var(--rounded-corners);
     display: flex;
@@ -271,11 +274,11 @@ footer {
     box-shadow: var(--drop-shadow);
     border: var(--border);
     position: absolute;
-    bottom: 3dvh;
+    bottom: var(--score-panel-bottom);
     backdrop-filter: blur(12px);
     width: 90vw;
     max-width: 550px;
-    max-height: 94%;
+    max-height: calc(97dvh - var(--score-panel-bottom));
     z-index: 2000;
 }
 
@@ -294,7 +297,7 @@ footer {
     font-weight: 700;
 }
 
-footer output {
+.score-panel output {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -302,7 +305,7 @@ footer output {
     width: 14vmin;
 }
 
-footer output span {
+.score-panel output span {
     font-size: 10vmin;
     color: var(--text-brighter);
     line-height: 1;
@@ -339,6 +342,37 @@ footer output span {
 #time img:active {
     transform: scale(0.9);
     filter: invert(1);
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    flex: 0 0 var(--footer-height);
+    padding: 0 1.5rem 0.5rem;
+    color: var(--text-brighter);
+    text-shadow: var(--text-shadow);
+    font-size: 0.9rem;
+}
+
+footer .social {
+    display: flex;
+    gap: 0.5rem;
+}
+
+footer .social a {
+    padding: 0.25rem;
+}
+
+footer .social img {
+    display: block;
+    filter: invert(0.8) drop-shadow(var(--text-shadow));
+}
+
+footer .social a:active img {
+    transform: scale(0.9);
+    filter: invert(1) drop-shadow(var(--text-shadow));
 }
 
 .animate {
@@ -571,6 +605,12 @@ MEDIA QUERIES
 -------------------------------------------------------------------
 */
 
+@media (hover: hover) {
+    footer .social a:hover img {
+        filter: invert(1) drop-shadow(var(--text-shadow));
+    }
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-color: hsla(0, 0%, 0%, 0.3);
@@ -590,8 +630,12 @@ MEDIA QUERIES
 
     main {
         flex-direction: column;
+        justify-content: space-evenly;
         align-items: center;
-        gap: 3dvh;
+        gap: max(6px, 1dvh);
+        margin-top: 0.75dvh;
+        /* Reserve room for the score panel when the cards fill the available height. */
+        margin-bottom: max(12dvh, 98px, calc(13vmin + 50px));
     }
 
     .img-bg {
