@@ -309,6 +309,15 @@ footer {
     font-size: 0.9rem;
 }
 
+@media (display-mode: standalone) {
+    footer {
+        --standalone-footer-padding: max(16px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+        flex-basis: auto;
+        min-block-size: calc(var(--footer-height) - 0.5rem + var(--standalone-footer-padding));
+        padding-block-end: var(--standalone-footer-padding);
+    }
+}
+
 footer .social {
     display: flex;
     gap: 0.5rem;
