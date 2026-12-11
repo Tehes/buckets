@@ -12,7 +12,6 @@
         "sizes": "180x180"
     }],
     "start_url": "./",
-    "id": "/buckets/index.html",
     "background_color": "#eee",
     "display": "standalone",
     "theme_color": "#eee"
