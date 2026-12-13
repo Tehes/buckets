@@ -11,7 +11,7 @@ import { setTeamLogo } from "./team-logos.js";
 /* --------------------------------------------------------------------------------------------------
 Variables
 ---------------------------------------------------------------------------------------------------*/
-const USE_SERVICE_WORKER = true;
+const USE_SERVICE_WORKER = false;
 const SERVICE_WORKER_VERSION = "2026-12-11-v2";
 const AUTO_RELOAD_ON_SW_UPDATE = true;
 
